@@ -1,3 +1,4 @@
+# tarahi algorythm project
 import heapq
 
 def dijkstra(graph, start_node, num_nodes):
