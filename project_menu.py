@@ -1,13 +1,12 @@
 import heapq
 
-# --- بخش 1: پیدا کردن کوتاه‌ترین مسیر (دایجسترا) ---
 def dijkstra(graph, start_node, num_nodes):
     """
-    الگوریتم دایجسترا را برای یافتن کوتاه‌ترین مسیرها از گره شروع اجرا می‌کند.
+    Executes Dijkstra's algorithm to find the shortest paths from a start node.
     """
     distances = {node: float('inf') for node in range(num_nodes)}
     distances[start_node] = 0
-    priority_queue = [(0, start_node)] # (فاصله, گره)
+    priority_queue = [(0, start_node)] 
 
     while priority_queue:
         current_distance, current_node = heapq.heappop(priority_queue)
@@ -24,36 +23,39 @@ def dijkstra(graph, start_node, num_nodes):
     return [distances[node] for node in range(num_nodes)]
 
 def run_dijkstra_solver():
-    print("\n--- بخش ۱: پیدا کردن کوتاه‌ترین مسیر ---")
+    print("\n--- Section 1: Find the Shortest Path ---")
     try:
-        start_node = int(input("Please enter the starting node: ")) [cite: 2]
-        num_nodes = int(input("Please enter the number of nodes: ")) [cite: 2]
+        start_node = int(input("Please enter the starting node: "))
+        num_nodes = int(input("Please enter the number of nodes: "))
 
         graph = {i: [] for i in range(num_nodes)}
-        print(f"Please enter the edges in the format of 'i j w' (source destination weight). Enter -1 to finish:") [cite: 2]
+        print(f"Please enter the edges in the format of 'i j w' (source destination weight). Enter -1 to finish:")
 
         while True:
-            edge_input = input(">") [cite: 2]
-            if edge_input == "-1": [cite: 2]
+            edge_input = input(">")
+            if edge_input == "-1":
                 break
-            i, j, w = map(int, edge_input.split()) [cite: 2]
-            if 0 <= i < num_nodes and 0 <= j < num_nodes:
-                graph[i].append((j, w))
+            parts = edge_input.split()
+            if len(parts) == 3:
+                i, j, w = map(int, parts)
+                if 0 <= i < num_nodes and 0 <= j < num_nodes:
+                    graph[i].append((j, w))
+                else:
+                    print("Invalid node index. Please enter nodes within the range [0, num_nodes-1].")
             else:
-                print("Invalid node index. Please enter nodes within the range [0, num_nodes-1].")
-        
+                print("Invalid format. Please enter 'i j w' or -1.")
+
         shortest_distances = dijkstra(graph, start_node, num_nodes)
         display_distances = [d if d != float('inf') else 'inf' for d in shortest_distances]
-        print(f"Shortest distances: {display_distances}") [cite: 2]
+        print(f"Shortest distances: {display_distances}")
     except ValueError:
         print("Invalid input. Please enter valid numbers.")
     except Exception as e:
         print(f"An error occurred: {e}")
 
-# --- بخش 2: پیدا کردن طولانی‌ترین زیررشته مشترک ---
 def longest_common_substring(s1, s2):
     """
-    طول طولانی‌ترین زیررشته مشترک بین دو رشته را پیدا می‌کند.
+    Finds the length of the longest common substring between two strings.
     """
     m = len(s1)
     n = len(s2)
@@ -72,18 +74,17 @@ def longest_common_substring(s1, s2):
     return max_length
 
 def run_lcs_finder():
-    print("\n--- بخش ۲: پیدا کردن طولانی‌ترین زیررشته مشترک ---")
-    first_string = input("Please enter the first string: ") [cite: 2]
-    second_string = input("Please enter the second string: ") [cite: 2]
+    print("\n--- Section 2: Find the Longest Common Substring ---")
+    first_string = input("Please enter the first string: ")
+    second_string = input("Please enter the second string: ")
 
     length = longest_common_substring(first_string, second_string)
-    print(f"Length of longest common substring: {length}") [cite: 2]
+    print(f"Length of longest common substring: {length}")
 
-# --- بخش 3: محاسبه بیشترین سود ممکن از تسک‌ها ---
 def calculate_max_profit(time_limit, tasks_rewards):
     """
-    بیشترین سود ممکن را با توجه به محدودیت زمانی و پاداش‌های تسک محاسبه می‌کند.
-    فرض می‌شود هر تسک یک واحد زمان مصرف می‌کند.
+    Calculates the maximum possible profit given a time limit and task rewards.
+    Assumes each task consumes one unit of time.
     """
     num_tasks = len(tasks_rewards)
     
@@ -97,17 +98,17 @@ def calculate_max_profit(time_limit, tasks_rewards):
     return dp[time_limit]
 
 def run_max_profit_calculator():
-    print("\n--- بخش ۳: محاسبه بیشترین سود ممکن ---")
+    print("\n--- Section 3: Calculate Maximum Possible Profit ---")
     try:
-        time_limit = int(input("Please enter the time limit: ")) [cite: 3]
-        num_tasks = int(input("Please enter the number of tasks: ")) [cite: 3]
+        time_limit = int(input("Please enter the time limit: "))
+        num_tasks = int(input("Please enter the number of tasks: "))
 
         tasks_rewards = []
-        print("Please enter the rewards for each task:") [cite: 3]
+        print("Please enter the rewards for each task:")
         for i in range(num_tasks):
             while True:
                 try:
-                    reward_input = input(f"Reward for task #{i}: ") [cite: 3]
+                    reward_input = input(f"Reward for task #{i}: ")
                     reward = int(reward_input)
                     tasks_rewards.append(reward)
                     break
@@ -115,23 +116,22 @@ def run_max_profit_calculator():
                     print("Invalid reward. Please enter an integer.")
 
         max_profit = calculate_max_profit(time_limit, tasks_rewards)
-        print(f"Maximum profit: {max_profit}") [cite: 3]
+        print(f"Maximum profit: {max_profit}")
     except ValueError:
         print("Invalid input. Please enter valid numbers.")
     except Exception as e:
         print(f"An error occurred: {e}")
 
-# --- منوی اصلی ---
 def main_menu():
-    print("--- پروژه پایان‌ترم: طراحی و تحلیل الگوریتم‌ها ---") [cite: 1]
+    print("--- Final Project: Algorithms Design and Analysis ---")
     while True:
-        print("\nلطفاً یک بخش را انتخاب کنید:")
-        print("1. پیدا کردن کوتاه‌ترین مسیر (دایجسترا)") [cite: 1]
-        print("2. پیدا کردن طولانی‌ترین زیررشته مشترک") [cite: 1]
-        print("3. محاسبه بیشترین سود ممکن") [cite: 1]
-        print("4. خروج")
+        print("\nPlease select a section:")
+        print("1. Find the Shortest Path (Dijkstra)")
+        print("2. Find the Longest Common Substring")
+        print("3. Calculate Maximum Possible Profit")
+        print("4. Exit")
 
-        choice = input("انتخاب شما (1-4): ")
+        choice = input("Your choice (1-4): ")
 
         if choice == '1':
             run_dijkstra_solver()
@@ -140,10 +140,10 @@ def main_menu():
         elif choice == '3':
             run_max_profit_calculator()
         elif choice == '4':
-            print("خداحافظ!")
+            print("Goodbye!")
             break
         else:
-            print("انتخاب نامعتبر. لطفاً یک عدد بین 1 تا 4 وارد کنید.")
+            print("Invalid choice. Please enter a number between 1 and 4.")
 
 if __name__ == '__main__':
     main_menu()
